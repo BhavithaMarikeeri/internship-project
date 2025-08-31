@@ -1,0 +1,20 @@
+[build]
+  command = "cd internship-frontend && npm install && npm run build"
+  publish = "internship-frontend/build"
+
+[dev]
+  command = "npm run start"
+  port = 3000
+  targetPort = 3000
+  publish = "internship-frontend/build"
+
+[[redirects]]
+  from = "/api/*"
+  to = "http://localhost:5000/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
